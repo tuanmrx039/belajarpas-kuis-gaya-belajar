@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BelajarPas — Kuis Gaya Belajar</title>
 <meta name="description" content="Temukan gaya belajarmu: visual, auditori, atau kinestetik. Jawab 8 pertanyaan singkat dan dapatkan tips belajar yang paling cocok untukmu.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="BelajarPas">
 <style>
   :root{--indigo:#4f46e5;--indigo-dark:#3730a3;--teal:#0d9488;--ink:#1e293b;--muted:#64748b;--bg:#f8fafc;--card:#fff;--line:#e2e8f0}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -73,6 +81,7 @@
     <h1>Temukan Cara Belajar yang <span class="hl">Paling Cocok</span> untukmu</h1>
     <p class="lead">Setiap orang punya gaya belajar sendiri. Jawab 8 pertanyaan singkat, lalu dapatkan hasil gaya belajarmu — visual, auditori, atau kinestetik — beserta tips belajar yang pas untukmu.</p>
     <button class="btn" data-start>Mulai Kuis Gratis →</button>
+    <button class="btn ghost" id="btn-install" style="display:none;margin-left:8px">📲 Instal Aplikasi</button>
     <p class="meta">Untuk siswa SMA &amp; mahasiswa • Tanpa login • Hasil langsung muncul</p>
   </div></div>
 
@@ -273,6 +282,24 @@ document.getElementById('btn-retry').addEventListener('click',()=>{
 document.getElementById('btn-cta').addEventListener('click',()=>{
   trackEvent('CompleteRegistration', utm);
   document.getElementById('cta-note').style.display='block';
+});
+
+/* PWA: daftarkan service worker agar aplikasi bisa diinstal & dibuka offline */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('btn-install').style.display = 'inline-block';
+});
+document.getElementById('btn-install').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('btn-install').style.display = 'none';
 });
 </script>
 </body>

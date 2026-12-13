@@ -8,6 +8,7 @@ Aplikasi mini kuis gaya belajar untuk produk edukasi fiktif **BelajarPas**, dibu
 - **Kuis 8 pertanyaan** dengan progress bar, tombol kembali/lanjut, dan pilihan jawaban visual / auditori / kinestetik.
 - **Form nama & email** sebelum hasil ditampilkan, lengkap dengan validasi (nama minimal 2 huruf, format email harus benar). Data bersifat dummy — tidak disimpan dan tidak dikirim ke mana pun, sesuai instruksi tugas (tanpa login, tanpa database).
 - **Halaman hasil**: gaya belajar dominan, skor ketiga gaya (visual/auditori/kinestetik), tips belajar yang sesuai, tombol ulangi kuis, dan CTA rekomendasi lanjutan.
+- **Aplikasi yang bisa diinstal (PWA)**: dilengkapi `manifest.webmanifest`, ikon aplikasi, dan service worker (`sw.js`), sehingga bisa diinstal ke layar utama HP (tombol "Instal Aplikasi" muncul di browser yang mendukung), dibuka fullscreen seperti aplikasi native, dan tetap bisa dibuka saat offline.
 - **Responsif** di HP dan desktop.
 - **Simulasi tracking**: event `PageView`, `ViewContent`, `QuizStart`, `Lead`, dan `CompleteRegistration` dikirim ke console browser dan `window.dataLayer`, serta parameter UTM dari URL dibaca untuk atribusi sumber lead. Di versi produksi, isi fungsi `trackEvent()` tinggal diganti dengan `fbq('track', ...)` Meta Pixel.
 
